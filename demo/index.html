@@ -694,6 +694,13 @@ const CAP=20, DAYS=['월','화','수','목','금'], H0=9, H1=18;
 const base=()=>parseFloat(getComputedStyle(document.documentElement).fontSize)/16;
 let ROW=30, HEAD=26, GUT=24;
 function measure(){ const k=base(); ROW=30*k; HEAD=26*k; GUT=24*k; }
+/* 받침이 있으면 a, 없으면 b — "홍보원론은", "퍼포먼스애드버타이징과" */
+function josa(word, a, b) {
+  const c = word.charCodeAt(word.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return word + b;
+  return word + ((c - 0xAC00) % 28 ? a : b);
+}
+const pp=(w,a,b)=>josa(w,a,b).slice(w.length);   // 조사만 (이름을 <b>로 감쌀 때)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 let focusName=null;
@@ -730,11 +737,11 @@ function flash(kind,c){
   if(kind==='clash'){
     const alt=C.filter(o=>o.n===c.n&&o.id!==c.id&&!inCart(o.id)&&!clashWith(o).length&&!onFreeDay(o));
     flashMsg = alt.length
-      ? {t:'warn',h:`<b>${esc(c.n)}</b>은(는) ${esc(clashWith(c)[0].n)}와 겹칩니다. 대신 <b>${esc(alt[0].t)}</b> 분반은 비어 있어요.`
+      ? {t:'warn',h:`<b>${esc(c.n)}</b>${pp(c.n,'은','는')} ${esc(josa(clashWith(c)[0].n,'과','와'))} 겹칩니다. 대신 <b>${esc(alt[0].t)}</b> 분반은 비어 있어요.`
           +`<button class="inline" onclick="toggle('${alt[0].id}')">그걸로 담기</button>`}
-      : {t:'bad',h:`<b>${esc(c.n)}</b>은(는) ${esc(clashWith(c)[0].n)}와 겹치고, 다른 분반도 모두 겹칩니다.`};
+      : {t:'bad',h:`<b>${esc(c.n)}</b>${pp(c.n,'은','는')} ${esc(josa(clashWith(c)[0].n,'과','와'))} 겹치고, 다른 분반도 모두 겹칩니다.`};
   } else if(kind==='dup'){
-    flashMsg={t:'warn',h:`<b>${esc(c.n)}</b>은(는) 이미 담았습니다. 같은 과목의 다른 분반은 함께 들을 수 없어요.`};
+    flashMsg={t:'warn',h:`<b>${esc(c.n)}</b>${pp(c.n,'은','는')} 이미 담았습니다. 같은 과목의 다른 분반은 함께 들을 수 없어요.`};
   } else if(kind==='free'){
     const d=c.s.map(s=>s.d).find(d=>free.has(d));
     flashMsg={t:'warn',h:`<b>${d}요일</b>을 비우기로 했는데 이 과목은 ${d}요일입니다.`
@@ -747,14 +754,14 @@ function flash(kind,c){
 }
 function verdict(){
   if(flashMsg) return flashMsg;
-  if(undoItem) return {t:'',h:`<b>${esc(byId(undoItem).n)}</b>을(를) 뺐습니다.`
+  if(undoItem) return {t:'',h:`<b>${esc(byId(undoItem).n)}</b>${pp(byId(undoItem).n,'을','를')} 뺐습니다.`
     +`<button class="inline ghostb" onclick="undo()">되돌리기</button>`};
   const cr=credits();
   if(!cart.length) return {t:'',h:'시간표 빈 칸을 누르면 그 시간에 들을 수 있는 과목만 남습니다.'};
   const left=REQ.filter(r=>!reqState(r).done);
   if(!left.length&&cr>=12) return {t:'good',h:`<b>이번 학기는 이걸로 충분합니다.</b> 남은 요건을 모두 채웠고 ${cr}학점입니다.`};
   if(!left.length) return {t:'good',h:`<b>남은 요건을 다 채웠어요.</b> 다만 ${cr}학점이라 졸업학점을 생각하면 조금 더 담아도 좋습니다.`};
-  if(cr>=CAP-1) return {t:'warn',h:`<b>${cr}학점</b> — 상한 ${CAP}학점에 거의 찼습니다. ${left[0].k}이(가) ${left[0].need-reqState(left[0]).p}${left[0].unit} 남았는데 다음 학기로 넘겨야 할 수 있습니다.`};
+  if(cr>=CAP-1) return {t:'warn',h:`<b>${cr}학점</b> — 상한 ${CAP}학점에 거의 찼습니다. ${josa(left[0].k,'이','가')} ${left[0].need-reqState(left[0]).p}${left[0].unit} 남았는데 다음 학기로 넘겨야 할 수 있습니다.`};
   const near=left.map(r=>({r,s:reqState(r)})).find(x=>x.s.p>0);
   if(near) return {t:'warn',h:`<b>${near.r.k}</b> ${near.r.need-near.s.p}${near.r.unit}만 더 담으면 충족됩니다. 지금 ${cr}학점.`};
   return {t:'',h:`${cr}학점 담았습니다. 남은 요건: ${left.map(r=>r.k).join(' · ')}`};
@@ -852,7 +859,7 @@ function listHTML(items){
               cl=!has&&!off&&!dup&&clashWith(c).length>0;
         const rate=c.cap?Math.round(c.enr/c.cap*100):0, hot=rate>=100;
         const st=has?'on':off?'off':dup?'dup':cl?'cl':'';
-        const why=has?'누르면 빼기':off?'비운 요일':dup?'다른 분반을 담았습니다':cl?`${clashWith(c)[0].n}와 겹침`:'누르면 담기';
+        const why=has?'누르면 빼기':off?'비운 요일':dup?'다른 분반을 담았습니다':cl?`${josa(clashWith(c)[0].n,'과','와')} 겹침`:'누르면 담기';
         const rt=rate?` · 지난 수강신청 ${c.enr}/${c.cap}명 (${rate}%)`:'';
         return `<button class="sec ${st}" title="${esc(c.p)} · ${why}${rt}"
           onmouseenter="pre('${c.id}')" onmouseleave="pre(null)"
@@ -883,7 +890,7 @@ function render(){
   const fbar = slotF
     ? `<div class="fbar">${slotF.d}요일 ${slotF.h}시에 넣을 수 있는 과목
         <button class="x" onclick="pickSlot('${slotF.d}',${slotF.h})" aria-label="해제">✕</button></div>`
-    : filter ? `<div class="fbar">${esc(filter)}을(를) 채우는 과목
+    : filter ? `<div class="fbar">${esc(josa(filter,'을','를'))} 채우는 과목
         <button class="x" onclick="setF('${filter}')" aria-label="해제">✕</button></div>` : '';
   document.getElementById('right').innerHTML =
     `<div class="chips">${chips}</div>` + fbar
