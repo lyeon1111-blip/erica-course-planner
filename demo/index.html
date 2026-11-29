@@ -84,7 +84,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
 .right{padding:1.2rem;min-width:0;max-height:40rem;overflow-y:auto}
 .app.narrow .cols{grid-template-columns:1fr}
 .app.narrow .left{border-right:0;border-bottom:1px solid var(--rule)}
-.app.narrow .right{max-height:26rem}
+.app.narrow .right{max-height:none;overflow:visible}
 
 /* 시간표 */
 .tt{--rowh:1.875rem;--head:1.625rem;--gut:1.5rem;
@@ -468,6 +468,72 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
   .left{border-right:0;border-bottom:1px solid var(--rule)}
   .right{max-height:none;overflow:visible}
 }
+
+
+/* 데스크탑의 '모바일' 미리보기에서도 같은 나눠 보기 */
+.app.narrow .msub{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.6rem .8rem;border-bottom:1px solid var(--rule);background:var(--card)}
+.app.narrow .msub button{font-family:var(--f);font-size:.9rem;font-weight:700;min-height:2.75rem;border-radius:var(--pill);
+  border:1px solid var(--rule2);background:var(--card);color:var(--ink2);cursor:pointer}
+.app.narrow .msub button[aria-selected="true"]{background:var(--ok);border-color:var(--ok);color:var(--onfill)}
+.app.narrow .msub b{display:inline-block;min-width:1.3rem;padding:0 .3rem;border-radius:var(--pill);background:rgba(127,127,127,.18);margin-left:.2rem}
+#pickwrap.pt-list .app.narrow .cols>.left{display:none}
+#pickwrap.pt-tt .app.narrow .cols>.right{display:none}
+/* ── 모바일 ─────────────────────────────────────────── */
+.msub,.mtoast{display:none}
+@media (max-width:900px){
+  .wrap.top h1{font-size:1.45rem}
+  .sizer [data-sz],.sizer .lb:first-of-type{display:none}
+  .sizer{margin-top:.5rem}
+  body{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
+  .fab{position:absolute;top:4.4rem;bottom:auto}
+  /* 하단 탭 바 — 한 손으로 화면 이동 */
+  .navrow{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    background:var(--surface);border-top:1px solid var(--rule);padding:.25rem .25rem calc(.25rem + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+  .navrow .tabs{display:contents}
+  .navrow .homeb,.navrow .tab{border:0;background:transparent;border-radius:12px;min-height:3.3rem;padding:0 .2rem;
+    font-size:.78rem;justify-content:center;flex-direction:column;gap:.15rem;color:var(--muted)}
+  .navrow .homeb svg{width:1.15rem;height:1.15rem}
+  .navrow .tab[aria-current="page"]{background:var(--tint);color:var(--ok)}
+  .hdr{padding:.75rem 1rem}
+  /* 시간표: 과목 고르기 / 내 시간표 나눠 보기 */
+  .msub{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.6rem .8rem;border-bottom:1px solid var(--rule);background:var(--card)}
+  .msub button{font-family:var(--f);font-size:.9rem;font-weight:700;min-height:2.75rem;border-radius:var(--pill);
+    border:1px solid var(--rule2);background:var(--card);color:var(--ink2);cursor:pointer}
+  .msub button[aria-selected="true"]{background:var(--ok);border-color:var(--ok);color:var(--onfill)}
+  .msub b{display:inline-block;min-width:1.3rem;padding:0 .3rem;border-radius:var(--pill);background:rgba(127,127,127,.18);margin-left:.2rem}
+  #pickwrap.pt-list .cols>.left{display:none}
+  #pickwrap.pt-tt .cols>.right{display:none}
+  .mtoast.on{display:block;position:fixed;z-index:45;left:.8rem;right:.8rem;bottom:calc(4.8rem + env(safe-area-inset-bottom,0px));
+    margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .mtoast.on.msg{margin:0}
+  /* 진단: 한 줄로 쌓기 */
+  .dcols{grid-template-columns:1fr}
+  .dleft{border-right:0;border-bottom:1px solid var(--rule);padding:1.1rem}
+  .dright{max-height:none;overflow:visible;padding:1.1rem}
+  /* 추천 */
+  #recbody{padding:1rem!important}
+  .tcards{grid-template-columns:1fr 1fr;gap:.4rem}
+  .tcard{padding:.65rem .7rem;border-radius:12px}
+  .tcard b{font-size:.84rem;line-height:1.3;word-break:keep-all}
+  .tcard small,.rw,.bdesc,.ph{word-break:keep-all}
+  .tcard small{font-size:.7rem}
+  .rsum{grid-template-columns:repeat(3,1fr);gap:.4rem}
+  .rsum>div{padding:.6rem .65rem}
+  .rsum .v{font-size:1.2rem}
+  .rsum .k{font-size:.68rem;line-height:1.35}
+  /* 인기 수업 */
+  #dashbody{padding:.8rem!important}
+  #dashbody .panel{padding:.9rem}
+  .yrs{flex-wrap:nowrap;overflow-x:auto;margin-left:-.1rem;padding-bottom:.2rem;scrollbar-width:none}
+  .yr{flex:none}
+  .ord li,.pop{grid-template-columns:auto minmax(0,1fr);gap:.6rem;padding:.7rem}
+  .ord li .lv,.pop .lv{grid-column:2;flex-direction:row;align-items:baseline;gap:.4rem;justify-content:flex-start}
+  .ord .no,.pop .rk{width:1.6rem;height:1.6rem;font-size:.8rem;align-self:start}
+  .tag{white-space:nowrap}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-.4rem}
+  .chip{flex:none}
+}
 </style>
 </head>
 <body>
@@ -588,7 +654,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
   </div>
 </div></div>
 
-<div class="wrap" id="pickwrap" hidden><div class="app" id="app">
+<div class="wrap pt-list" id="pickwrap" hidden><div class="app" id="app">
   <div class="hdr">
     <nav class="navrow" aria-label="화면 이동">
       <button class="homeb" data-go="home"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/></svg>선택 창</button>
@@ -599,6 +665,11 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
       <span class="pips" id="pips"></span>
     </span>
   </div>
+  <div class="msub" role="tablist" aria-label="시간표 보기">
+    <button role="tab" data-pt="list" aria-selected="true" onclick="setPT('list')">과목 고르기</button>
+    <button role="tab" data-pt="tt" aria-selected="false" onclick="setPT('tt')">내 시간표 <b id="mtcnt">0</b></button>
+  </div>
+  <div class="mtoast" id="mtoast" aria-live="polite"></div>
   <div class="cols">
     <div class="left" id="left"></div>
     <div class="right" id="right"></div>
@@ -726,7 +797,12 @@ function ttHTML(){
     <div class="tthint">빈 칸을 누르면 그 시간 과목만 · 블록을 누르면 빼기</div>`;
 }
 
-function pickSlot(d,h){ slotF=(slotF&&slotF.d===d&&slotF.h===h)?null:{d,h}; if(slotF) filter=null; render(); }
+function pickSlot(d,h){ slotF=(slotF&&slotF.d===d&&slotF.h===h)?null:{d,h}; if(slotF){ filter=null; setPT('list',true); } render(); }
+let pickTab='list';
+function setPT(t,quiet){ pickTab=t; const w=document.getElementById('pickwrap');
+  w.classList.toggle('pt-list',t==='list'); w.classList.toggle('pt-tt',t==='tt');
+  document.querySelectorAll('.msub [data-pt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pt===t));
+  if(!quiet) scrollTo({top:0,behavior:'instant'}); }
 function toggleDay(d){ free.has(d)?free.delete(d):free.add(d); flashMsg=null; render(); }
 function setF(k){ filter=(filter===k)?null:k; if(filter) slotF=null; render(); }
 function pre(id){ clearTimeout(preT); preT=setTimeout(()=>{ if(PRE!==id){PRE=id;render();} }, id?80:0); }
@@ -819,6 +895,9 @@ function render(){
   document.getElementById('cnt').innerHTML =
     `${cart.length}<small>과목</small> ${cr}<small>학점</small> <small>· 요건 ${doneCount()}/${REQ.length}</small>`;
   document.getElementById('pips').innerHTML = REQ.map(r=>`<i class="pip${reqState(r).done?' on':''}"></i>`).join('');
+  const mt=document.getElementById('mtcnt'); if(mt) mt.textContent=cart.length;
+  const to=document.getElementById('mtoast');
+  if(to){ const show=!!(flashMsg||undoItem); to.className='mtoast'+(show?' msg on '+v.t:''); to.innerHTML=show?v.h:''; }
   save();
 }
 
