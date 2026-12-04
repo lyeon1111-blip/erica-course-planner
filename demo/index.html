@@ -62,7 +62,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
 .sizer .lb{font-size:.78rem;color:var(--muted);font-weight:700}
 .szb{font-family:var(--f);font-size:.82rem;font-weight:700;border:1px solid var(--rule);
   background:var(--surface);color:var(--ink2);padding:.38rem .85rem;border-radius:var(--pill);cursor:pointer}
-.szb[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.szb[aria-pressed="true"]{background:var(--ok);color:var(--onfill);border-color:var(--ok)}
 .szb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .app{margin:1.4rem auto 3rem;background:var(--surface);border:1px solid var(--rule);
@@ -120,7 +120,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
 .dayb{font-family:var(--f);font-size:.82rem;font-weight:700;border:1px solid var(--rule);
   background:var(--sunken);color:var(--ink2);min-width:2.75rem;height:2.75rem;
   border-radius:var(--pill);cursor:pointer;padding:0 .35rem}
-.dayb[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dayb[aria-pressed="true"]{background:var(--ok);color:var(--onfill);border-color:var(--ok)}
 .dayb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 학점 + 메시지 */
@@ -141,7 +141,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
 .msg.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 9%,var(--card));color:var(--ink)}
 .msg b{font-weight:800}
 .inline{font-family:var(--f);font-size:.8rem;font-weight:700;border:1px solid var(--ok);background:var(--ok);
-  color:#fff;border-radius:var(--pill);padding:.22rem .7rem;cursor:pointer;margin-left:.4rem}
+  color:var(--onfill);border-radius:var(--pill);padding:.22rem .7rem;cursor:pointer;margin-left:.4rem}
 .inline.ghostb{background:transparent;color:var(--ok);border-color:var(--ok)}
 
 /* 담은 과목 */
@@ -163,7 +163,7 @@ h1{font-size:2rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.045em;line-h
 .chip.left{background:var(--card);color:var(--ok);border-color:var(--ok)}
 .chip:hover{color:var(--ink2);border-color:var(--rule2)}
 .chip.left:hover{color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip[aria-pressed="true"]{background:var(--ok);color:var(--onfill);border-color:var(--ok)}
 .chip .dots{letter-spacing:-1px;font-size:.72rem}
 .chip.ok{background:var(--card);color:var(--good);border-color:var(--good)}
 .chip.ok[aria-pressed="true"]{background:var(--good);color:#fff;border-color:var(--good)}
@@ -206,7 +206,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .sec.cl:hover,.sec.dup:hover,.sec.off:hover{border-color:var(--rule2);color:var(--muted)}
 .sec .fl{font-style:normal;font-size:.66rem;font-weight:700;color:var(--warn);
   font-variant-numeric:tabular-nums}
-.sec.on .fl{color:#fff;opacity:.8}
+.sec.on .fl{color:var(--onlime);opacity:.8}
 .foot-note{font-size:.78rem;color:var(--muted);margin:1rem 0 0;line-height:1.6;font-weight:500}
 .foot-note b{color:var(--ink2);font-weight:700}
 .empty{text-align:center;padding:2rem .8rem}
@@ -281,7 +281,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .opt{font-family:var(--f);font-size:.88rem;font-weight:700;border:1px solid var(--rule2);
   background:var(--surface);color:var(--ink);border-radius:var(--pill);padding:.5rem 1rem;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--ok);color:var(--ok)}
-.opt[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt[aria-pressed="true"]{background:var(--ok);color:var(--onfill);border-color:var(--ok)}
 .opt:disabled{opacity:.45;cursor:not-allowed;border-style:dashed}
 .opt:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .opt small{font-weight:500;opacity:.75;margin-left:.3rem}
@@ -348,7 +348,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .arow.done .abar .got{background:var(--good)}
 .anum{font-size:.76rem;color:var(--muted);margin-top:.4rem;font-weight:500}
 .cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-family:var(--f);
-  font-size:.92rem;font-weight:700;border:0;background:var(--ok);color:#fff;
+  font-size:.92rem;font-weight:700;border:0;background:var(--ok);color:var(--onfill);
   border-radius:var(--pill);padding:.7rem 1.2rem;cursor:pointer}
 .cta:hover{filter:brightness(1.08)}
 .cta:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -366,12 +366,13 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .bcard:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
 .bcard.hero{grid-area:hero;background:var(--tint);border-color:color-mix(in srgb,var(--ok) 20%,transparent)}
 .bcard.two{grid-area:two} .bcard.three{grid-area:three}
-.bcard.four{grid-area:four;background:var(--ok);color:#fff;border-color:var(--ok)}
-.bcard.four .bdesc{color:rgba(255,255,255,.8)}
-.bcard.four .bstep{background:rgba(255,255,255,.16);color:#fff}
-.bcard.four .btag{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
-.bcard.four .bgo{color:#fff}
-.bcard.four .bgo i{background:#fff;color:var(--ok)}
+.bcard.four{grid-area:four;background:var(--ok);color:var(--onfill);border-color:var(--ok)}
+.bcard.four .bdesc{color:color-mix(in srgb,var(--onfill) 82%,transparent)}
+.bcard.four .bstep{background:color-mix(in srgb,var(--onfill) 16%,transparent);color:var(--onfill)}
+.bcard.four .btag{background:color-mix(in srgb,var(--onfill) 16%,transparent);color:var(--onfill);border-color:transparent}
+.soon.onf{background:color-mix(in srgb,var(--onfill) 22%,transparent);color:var(--onfill)}
+.bcard.four .bgo{color:var(--onfill)}
+.bcard.four .bgo i{background:var(--onfill);color:var(--ok)}
 .bstep{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;
   font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:.34rem .8rem;
   border-radius:var(--pill);background:var(--card);color:var(--ink2);border:1px solid var(--rule);
@@ -386,7 +387,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
   background:var(--card);border:1px solid var(--rule);color:var(--ink2)}
 .bgo{display:inline-flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:1.2rem;
   font-size:.92rem;font-weight:700;color:var(--ok)}
-.bgo i{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ok);color:#fff;
+.bgo i{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ok);color:var(--onfill);
   display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.85rem}
 .brule{height:1px;background:var(--rule2);margin:1.4rem 0 1.2rem}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem .8rem}
@@ -439,7 +440,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .tcard small{font-size:.78rem;color:var(--muted);font-weight:600}
 .tcard:hover{border-color:var(--ok)}
 .tcard[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--onfill)}
-.tcard[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.tcard[aria-pressed="true"] small{color:color-mix(in srgb,var(--onfill) 82%,transparent)}
 .tcard:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.6rem;margin-bottom:.8rem}
 .rsum>div{border:1px solid var(--rule);border-radius:var(--r);padding:.8rem 1rem;background:var(--sunken)}
@@ -552,6 +553,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-.4rem}
   .chip{flex:none}
 }
+::selection{background:color-mix(in srgb,var(--ok) 26%,transparent);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -605,7 +607,7 @@ mark.qh{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
     </button>
 
     <button class="bcard four" onclick="go('pick')">
-      <span class="bstep">강의평<span class="soon" style="background:rgba(255,255,255,.22);color:#fff">준비 중</span></span>
+      <span class="bstep">강의평<span class="soon onf">준비 중</span></span>
       <h2 class="btitle">먼저 들은 사람의 말</h2>
       <p class="bdesc">가져온 후기가 아니라 여기서 처음 쌓이는 후기입니다. 그래서 지금은 비어 있습니다.</p>
       <div class="btags"><span class="btag">과제량</span><span class="btag">시험 방식</span><span class="btag">출석</span></div>
